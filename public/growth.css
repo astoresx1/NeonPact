@@ -1,0 +1,117 @@
+/* Central platform is registered directly to the ellipse on city.webp. */
+.world .portal-floor,.world .lift-car{position:absolute;left:50.85%;width:23%;translate:-50% 0}
+.portal-floor{top:36.9%;height:18.3%;clip-path:ellipse(50% 50%);z-index:2}
+.portal-floor:disabled{pointer-events:none}
+.world .lift-car{bottom:44%;height:38%;z-index:108;display:none;isolation:isolate;cursor:pointer}
+.world .lift-up .lift-car{display:block;animation:riseCabin .84s cubic-bezier(.16,.66,.36,1) backwards!important}
+.world .lift-car>img{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 3px #061b3277)}
+.world .lift-car span{display:flex;position:absolute;left:50%;translate:-50%;top:99%;align-items:center;gap:6px;white-space:nowrap;padding:.53cqw 1.42cqw;color:#fff;font-weight:700;font-size:clamp(12px,1.05cqw,19px);background:var(--amber) center/100% 100%;animation:showLabel .25s .72s both!important}
+.world .lift-car span img{height:2cqw}
+.world .lift-up [data-place="guild"]{visibility:hidden}
+.world .boarding .lift-car{animation:lowerCabin .68s .33s ease-in both!important}
+.world .boarding .lift-car span,.world .boarding .actor .name{visibility:hidden}
+.world .boarding .actor{z-index:125!important;animation:stepInside .47s ease-in both!important}
+.world .boarding .buddy{animation-name:followInside!important}
+.world .boarding .actor img{animation:none!important}
+@keyframes stepInside{to{translate:0 -6vh;scale:.64;opacity:0}}
+@keyframes followInside{to{translate:5cqw -7vh;scale:.64;opacity:0}}
+@keyframes riseCabin{0%{transform:translateY(72%);clip-path:inset(0 0 72% 0 round 0 0 45% 45%)}100%{transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes showLabel{from{opacity:0}to{opacity:1}}
+@keyframes lowerCabin{from{transform:none;clip-path:inset(0 0 0)}to{transform:translateY(75%);clip-path:inset(0 0 75% 0 round 0 0 45% 45%)}}
+.still .world .lift-up .lift-car,.still .world .lift-car span{animation:none!important}
+.world.deep [data-place="prism"] span{--base:var(--lilac)}
+.world .plane .actor:not(.walking) img{pointer-events:none}
+.world.deep [data-place="city"]{top:34%!important}
+.world .actor img[data-set="evo"],.world .critter img[data-set="evo"],.arena .fighter img[data-set="evo"]{animation:none;translate:0 0;object-position:center bottom}
+.world .actor.buddy.walking img[data-set="evo"][data-pose="4"],.world .critter img[data-set="evo"][data-pose="4"]{translate:0 -10%}
+.world .buddy[data-stage="1"]{scale:1.07}
+.world .buddy[data-stage="2"]{scale:1.14}
+.world .buddy[data-stage="3"]{scale:1.2}
+.world .world-choice,.world-link,.world-mast{background:var(--lilac) center/100% 100% no-repeat;color:white;white-space:nowrap;font-weight:700}
+.world .world-choice{right:154px;top:22px;gap:7px;padding:9px 23px;font-size:15px}
+.world .world-choice img{width:30px;height:30px;object-fit:contain}
+.world .world-choice b{font-size:18px;color:#ffe186}
+.world .partner span{min-width:132px}
+.growth-track{display:block;background:url(art/ui/track.webp) center/100% 100%;height:10px;margin:6px 0}
+.growth-track>i{height:100%;display:block;background:url(art/ui/xp.webp) center/100% 100%}
+.partner .growth-track{height:5px;margin:3px 0 0}
+.mini{height:22px;width:22px;object-fit:contain}
+.dialog:is(.lineage,.evolved,.release,.difficulty){--banner:url(art/ui/headerPets.webp)}
+.dialog .world-link{padding:8px 22px}
+.dialog .world-mast{display:flex;align-items:center;gap:20px;padding:12px 35px;background-image:var(--status)}
+.world-mast img{width:53px;height:53px}
+.dialog .world-grid,.dialog .lineage-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:14px 0}
+.dialog .world-grid button,.dialog .lineage-grid>div{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;background:var(--slot) center/100% 100% no-repeat;color:#eff7ff;padding:9px 3px 10px;min-height:68px}
+.dialog .world-grid button b{font:700 20px Bahnschrift,Arial}
+.dialog .world-grid button small{font-size:12px;color:#c8e2ff}
+.dialog .world-grid button.recommended{background-image:var(--violet)}
+.dialog .world-grid button.current,.dialog .lineage-grid>div.current{background-image:var(--rare);color:#ffe47f}
+.dialog .world-grid button:hover,.world-choice:hover,.dialog .growth-line button:hover{filter:brightness(1.32)}
+body .dialog.lineage{width:min(830px,95vw)}
+.dialog .lineage-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dialog .lineage-grid>div{gap:5px;padding:20px 5px}
+.lineage-grid img{width:90%;height:clamp(78px,18vh,158px);object-fit:contain;object-position:center bottom}
+.dialog .tier{display:inline-flex;align-items:center;justify-content:center;padding:5px 12px 5px 28px;width:121px;min-height:30px;background:center/100% 100% no-repeat;color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+.dialog .quality{margin:7px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12px;color:#c7d5eb}
+.dialog .grade-line{font-size:13px;margin:5px 0}
+.dialog .see-form{padding:0;flex-shrink:0}
+.dialog .growth-line{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:6px;color:#dbeaff;font-size:13px}
+.dialog .growth-line button{background:var(--tech) center/100% 100%;padding:7px 14px;color:#9cfff4;font-weight:700;font-size:13px}
+.dialog .last-member{display:block;color:#c8d6ec;margin-top:9px;text-align:center;font-size:12px}
+.dialog.pets .duo{padding:10px 0}
+.dialog.pets .duo img{height:121px}
+.dialog .buttons [data-do="release"]:before,.dialog .buttons [data-do="releasePrompt"]:enabled:before{--plate:var(--purple)}
+.dialog .entry img,.dialog .world-mast img{flex-shrink:0}
+.dialog .pet-list .mini{width:20px}
+.dialog .reward h3{margin:5px auto}
+body .dialog.map{width:min(1100px,96vw)}
+.dialog .atlas{grid-template-columns:repeat(6,minmax(0,1fr))}
+.dialog .buttons.shortcuts .mini{height:21px;width:21px}
+.dialog .buttons.shortcuts button{padding:10px 13px}
+.arena .info small{font-size:13px;color:#ffdf94}
+.arena .info em{letter-spacing:0}
+@media(max-width:1280px){
+ .arena .info{width:35%;padding:15px 24px}.arena .info.ally{left:4%}.arena .info.enemy{right:4%}
+ .world .world-choice{right:142px;top:22px;font-size:13px;padding:8px 16px}
+ .dialog .atlas{gap:7px}
+}
+@media(max-width:950px){
+ .dialog .atlas{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dialog .region{height:165px}
+ .arena .info strong{font-size:15px}.arena .info small,.arena .info em{font-size:12px}
+}
+@media(max-height:715px) and (orientation:landscape){
+ .world .world-choice{zoom:.74;right:148px}
+ .world .world-choice,.world .balance{top:12px}
+ .world .lift-car span{padding:5px 16px}
+ .arena .info em{font-size:11px}
+ .dialog .region{height:160px}
+}
+@media(orientation:portrait){
+ .world .world-choice{right:6px;top:50px;zoom:.88;padding:7px 16px}
+ .world .world-choice img{width:24px;height:24px}
+ .world .lift-car span{padding:9px 18px}
+ .world .lift-car{height:34%}
+ .arena .info{width:46%;padding:12px 13px}
+ .arena .info.ally{left:2%}.arena .info.enemy{right:2%}
+ .arena .info small{display:block;margin:2px 0 0}
+ .world .lift-up .lift-car{z-index:119}
+}
+@media(max-width:700px){
+ .dialog .atlas{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dialog .region,.dialog .region:first-child{grid-column:auto;height:137px}
+ .dialog .region:first-child .region-text{width:90%;left:5%;bottom:3px;right:auto;padding:4px 10px}
+ .dialog .region:first-child .region-boss{width:65%;height:50%;bottom:33%;right:2%}
+ .dialog .lineage-grid{grid-template-columns:1fr 1fr}
+ .dialog .world-grid{gap:3px}
+ .dialog .world-grid button small{font-size:10px}
+ .dialog .world-mast{padding:10px 22px;gap:9px}
+ .dialog .world-grid button{min-height:58px}
+ .dialog .grade-line,.dialog .last-member,.dialog .growth-line{font-size:11px}
+ .dialog .growth-line button{padding:5px 10px;white-space:nowrap}
+ .dialog .buttons.shortcuts button{padding:8px 9px}
+ .dialog .stats span b{font-size:12px;white-space:normal}
+ .dialog .world-link{padding:6px 14px}
+ .dialog.pets .buttons button{padding:10px;font-size:13px}
+ .dialog.pets .duo{gap:8px}
+}

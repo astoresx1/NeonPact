@@ -1,0 +1,16 @@
+data/
+node_modules/
+*.log
+*.sqlite*
+.env
+.env.*
+art-source/
+ART.md
+backups/
+*.db
+*.bak
+*.zip
+*.pem
+*.key
+.vscode/
+.idea/

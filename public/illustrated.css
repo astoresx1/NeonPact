@@ -1,0 +1,251 @@
+/* Illustrated UI. All plates are transparent game art. Labels remain live HTML. */
+:root{
+ --sign:url(art/ui/sign.webp);--amber:url(art/ui/gateSign.webp);
+ --mint:url(art/ui/mintSign.webp);--lilac:url(art/ui/purpleSign.webp);
+ --inset:url(art/ui/input.webp);--focus:url(art/ui/focus.webp);
+ --brass:url(art/ui/brass.webp);--stars:url(art/ui/stars.webp);--tech:url(art/ui/tech.webp);
+ --profile-art:url(art/ui/profile.webp);--status:url(art/ui/status.webp);
+ --slot:url(art/ui/slot.webp);--rare:url(art/ui/select.webp);--violet:url(art/ui/violet.webp);
+ --red:url(art/ui/red.webp);--skyline:url(art/ui/window.webp);
+ --shade:drop-shadow(0 3px 4px #0007)
+}
+/* Registration, login, tool controls */
+.auth .auth-wrap{width:clamp(400px,31.6vw,478px)}
+body .console,body .dialog{
+ background:var(--skyline) center/100% 100% no-repeat;
+ border:0;backdrop-filter:none;box-shadow:none;border-radius:0;
+ filter:drop-shadow(0 15px 28px #0008)
+}
+body .console{
+ background-image:url(art/ui/login.webp);
+ padding:clamp(105px,8.6vw,137px) 10.2% clamp(66px,5.5vw,92px);
+ margin-top:-2vh
+}
+.console:before,.console:after,.dialog:before,.dialog h2:before,.tabs .on:after{display:none}
+.tabs{gap:6px;border:0;margin-bottom:20px}
+body .tabs button{padding:13px 4px;font-size:clamp(16px,1.25vw,20px);color:#bfcee7;background:var(--inset) center/100% 100% no-repeat}
+body .tabs .on{color:white;text-shadow:0 0 7px #19eaea;background-image:var(--focus)}
+.field,.field:focus-within{background:var(--inset) center/100% 100% no-repeat;border:0;box-shadow:none;padding:0 21px;gap:10px;color:#bfd6f4}
+.field:focus-within{background-image:var(--focus);color:var(--teal)}
+.field input::placeholder{color:#b5c9e5}
+.remember i,.remember input:checked+i{border:none;background:var(--slot) center/100% 100%;border-radius:0;width:19px;height:19px;color:#8affee}
+.remember input:checked+i{background-image:var(--rare)}
+.tools button,body .close,.battle-menu.glass{
+ background:var(--slot) center/100% 100% no-repeat;
+ box-shadow:none;border:0;backdrop-filter:none;filter:var(--shade);border-radius:0
+}
+.tools button:hover,.battle-menu.glass:hover{background-image:var(--rare)}
+body .close{background-image:var(--red)}
+body .close:hover{color:white;filter:brightness(1.25)}
+body .divider{margin:11px 0}
+body .divider:before,body .divider:after{height:4px;background:url(art/ui/xp.webp) center/100% 100%;opacity:.55}
+body .back{margin-top:15px;text-shadow:0 1px 4px #000}
+/* Keep ground coordinates and artwork registered on the full viewport. */
+.world:before{display:none}
+.world .plane{width:max(100vw,147vh);height:100vh;aspect-ratio:auto;background:var(--background) center/100% 100% no-repeat}
+.world .hud{background:none}
+.world .marker span,.critter .enemy-label,.world .name,.world .glass,
+.world .interact,.world .dock,.arena .info,.arena .round,.arena .log,body #notice,
+.dialog .quest-block,.dialog .stats span,.region .region-tag,.dialog .roster{
+ background:var(--base,var(--status)) center/100% 100% no-repeat;
+ box-shadow:none;border:0;border-radius:0;backdrop-filter:none;filter:var(--shade);
+ text-shadow:0 1px 3px #001031
+}
+.world .marker span{
+ --base:var(--sign);min-height:42px;padding:9px 23px 10px;gap:6px;
+ font-size:clamp(13px,1.02cqw,20px);letter-spacing:.5px
+}
+.world .marker span img{width:clamp(22px,1.8cqw,34px);height:clamp(22px,1.8cqw,34px)}
+.marker[data-place="wild"] span,.marker[data-place="city"] span,.marker[data-place="shop"] span,.marker[data-place="ore"] span,.marker[data-place="ember"] span{--base:var(--amber)}
+.marker[data-place="clinic"] span,.marker[data-place="spring"] span,.marker[data-place="cabin"] span{--base:var(--mint)}
+.marker[data-place="guild"] span,.marker[data-place="wharf"] span{--base:var(--lilac)}
+.world.city [data-place="guild"]{top:20%!important}
+@media (orientation:landscape) and (max-width:1500px){
+ .world.city [data-place="clinic"]{top:max(26%,224px)!important}
+ .world:not(.city) [data-place="city"]{top:max(29%,224px)!important}
+}
+@media (orientation:landscape) and (max-height:640px){
+ .world.city [data-place="clinic"],.world:not(.city) [data-place="city"]{top:max(29%,157px)!important}
+}
+.marker i{background:var(--aqua) center/100% 100%;width:14px}
+.marker.tracked span:after,.critter.tracked .enemy-label:after{background:var(--goldplate) center/100% 100%;text-shadow:none;color:#311903;right:0;top:-6px}
+.critter .enemy-label,.critter.guardian .enemy-label{
+ --base:var(--stars);font-size:clamp(11px,.97cqw,16px);padding:6px 14px;
+ background:var(--base) center/100% 100% no-repeat;box-shadow:none
+}
+.critter.guardian .enemy-label{--base:var(--amber);padding:8px 19px;color:white}
+.world .name{--base:var(--tech);padding:5px 17px;font-size:clamp(11px,.92cqw,16px)}
+.world .balance{--base:var(--brass);padding:13px 25px;color:#ffe38a;gap:6px}
+.world .mission{--base:var(--stars);padding:12px 21px;top:109px}
+.world .location{--base:var(--sign);padding:14px 24px;gap:7px}
+.world .profile{--base:var(--profile-art);padding:12px 25px 12px 21px;gap:10px}
+.world .portrait{background:var(--slot) center/100% 100%;border:0;border-radius:5px}
+.world .portrait img{width:100%;margin:5% 0 0}
+.world .partner{--base:var(--status);padding:15px 26px 15px 19px}
+.world .dock{--base:url(art/ui/dock.webp);padding:12px 27px 13px;gap:4px}
+.world .dock button{background:none}
+.world .dock button:hover span{color:#ffdf8b}
+.world .interact{--base:var(--focus);padding:11px 20px}
+.world kbd{background:var(--rare) center/100% 100%;color:#fff4b6;padding:4px 7px}
+.world .tips{font-size:13px;padding:9px 19px;color:#e5f8ff;background:var(--tech) center/100% 100%}
+body #notice{--base:var(--focus);z-index:810;padding:14px 28px}
+body .bar,body .progress{border-radius:0;overflow:hidden;background:url(art/ui/track.webp) center/100% 100%;height:10px}
+body .bar i{background:url(art/ui/hp.webp) center/100% 100%}
+body .enemy .bar i{background:url(art/ui/danger.webp) center/100% 100%}
+body .progress i{background:url(art/ui/xp.webp) center/100% 100%}
+.world .actor:not(.walking) img{pointer-events:auto;cursor:pointer}
+.world .actor img[data-set="idle"],.world .critter img[data-set="idle"],.arena .fighter img[data-set="idle"]{translate:none;animation:none}
+.world .actor.hero:not(.walking) img[data-set="idle"]{translate:none}
+.world .actor.hero{width:9cqw;grid-template-columns:minmax(0,1fr)}
+.world .actor .name{max-width:min(39vw,20cqw);text-overflow:ellipsis;display:block}
+.world .hero img{height:10.4cqw}
+.world .hero.walking img:is([data-pose="4"],[data-pose="8"]){height:9.1cqw;margin-bottom:1.3cqw}
+.world .buddy{width:6.55cqw}
+.world .buddy img{height:6.6cqw}
+.still .actor img,.still .fighter img,.still .critter img,.still .marker i,.still .dust:before,.still .dust:after{animation:none!important}
+/* Windows and embedded cards */
+body .dialog{padding:19px 14px 20px;width:min(570px,94vw)}
+body .dialog.map{width:min(990px,95vw)}
+body .dialog header{
+ min-height:66px;flex:none;padding:12px 20px;margin:7px 12px 0;
+ background:var(--banner,url(art/ui/headerCity.webp)) center/100% 100% no-repeat;
+ border-bottom:1px solid #6ebff85e;box-shadow:0 4px 12px #01031833
+}
+.dialog:is(.shop,.bag){--banner:url(art/ui/headerShop.webp)}
+.dialog:is(.book,.pets,.swap,.result){--banner:url(art/ui/headerPets.webp)}
+.dialog:is(.map,.quest,.help){--banner:url(art/ui/headerQuest.webp)}
+.dialog h2{color:white;text-shadow:0 2px 4px #010521,0 0 10px #000;line-height:1.4}
+.dialog .inner{margin:0 9px;scrollbar-width:thin;overscroll-behavior:contain}
+.dialog .stats span{--base:var(--stars);padding:12px 5px;color:#bcd5f8}
+.dialog .quest-block{--base:var(--profile-art);padding:23px 35px}
+.dialog .row>i:has(img),.dialog .pet-list button{
+ background:var(--slot) center/100% 100% no-repeat;border-radius:0;
+ border:none;padding:6px
+}
+.dialog .pet-list button{padding:10px 4px;gap:2px}
+.dialog .pet-list .chosen{background-image:var(--rare)}
+.dialog .pet-list small{font-size:11px}
+.dialog .chip,.arena .chip{background:var(--slot) center/100% 100%;border:none;font-size:14px;color:var(--color);text-shadow:0 1px 2px black}
+.dialog .roster{--base:var(--stars);padding:10px 30px;margin:3px 0}
+.dialog .roster:enabled:hover{--base:var(--focus)}
+.dialog .duo>img,.dialog .reward>img{object-fit:contain;object-position:center bottom}
+.dialog .reward>img{width:150px}
+.region .region-tag{--base:var(--stars);padding:6px 12px;z-index:1}
+.region.here .region-tag{--base:var(--focus);color:white}
+.region .region-art{background:none}
+.region-text{padding:7px 12px 8px;left:5%;bottom:4%;width:90%;background:var(--status) center/100% 100%}
+.region svg{right:10%;bottom:10%}
+.region-text small{font-size:12px}
+.region-boss{bottom:31%;height:48%}
+.arena .fighter img[data-set="idle"]{object-position:center bottom}
+.dialog .techniques{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px}
+.techniques>div{display:grid;align-content:center;text-align:center;min-height:76px;padding:8px 3% 8px 34%;color:white;background:center/100% 100% no-repeat;text-shadow:0 1px 4px #000,1px 1px 3px #000}
+.techniques strong{line-height:1.6;font-size:17px}
+.dialog .techniques small{color:white;font-size:12px}
+.dialog .entry img,.dialog .roster img,.dialog .pet-list img{object-position:center bottom}
+.dialog .pet-list img{width:100%}
+.dialog.map header{background-size:cover}
+/* Every move has its own generated illustration. */
+.arena .info{--base:var(--status);padding:18px 30px 20px}
+.arena .round{--base:var(--brass);padding:13px 24px}
+.arena .log{--base:var(--stars);padding:14px 34px;max-width:95vw}
+.arena .tell i{border:0;background:var(--slot) center/100% 100%}
+.arena .tell .filled{background:var(--aqua) center/100% 100%}
+.arena .skill.hit{--scene:var(--attack,url(art/ui/hitArt.webp))}
+.arena .skill.guard{--scene:url(art/ui/guardArt.webp)}
+.arena .skill.burst{--scene:var(--ultimate,url(art/ui/burstArt.webp))}
+.arena .skill.seal{--scene:url(art/ui/sealArt.webp)}
+.arena .skill.tonic{--scene:url(art/ui/tonicArt.webp)}
+.arena .skill.swap{--scene:url(art/ui/swapArt.webp)}
+.arena .skill.run{--scene:url(art/ui/runArt.webp)}
+body .arena .skill:is(:enabled,:disabled):before{border:none;border-image:none;background:var(--scene) center/100% 100% no-repeat}
+body .arena .skill:is(:enabled,:disabled){
+ color:white;filter:var(--shade);text-shadow:0 1px 4px #000,1px 1px 2px #000,0 0 7px #000;min-height:76px;
+ font-size:clamp(14px,1.1vw,18px);text-align:left;justify-content:flex-end;padding:10px 10px 10px 6px
+}
+body .arena .skill:is(:enabled,:disabled) img{display:none}
+body .arena .skill span{width:62%;text-align:center}
+body .arena .skill:is(:enabled,:disabled) small{font-size:12px;color:white}
+body .arena .skill:disabled{opacity:1;filter:grayscale(.55) brightness(.9)}
+body .arena .skill:disabled:before{filter:brightness(.55)}
+body .arena .skill:enabled:hover{filter:brightness(1.24) drop-shadow(0 1px 8px #1efff687);translate:0 -3px}
+.arena .moves{gap:7px;max-width:1430px}
+@media(min-aspect-ratio:21/10){
+ .world.city [data-place="guild"]{top:23%!important}
+ .world .actor,.world .critter{zoom:.9}
+}
+@media(max-width:1170px){
+ .world .tips{display:none}
+ .world .profile{padding:11px 18px}.world .mission{top:90px;padding:10px 16px}
+ .world .partner{padding:12px 20px}.world .dock{padding:9px 23px}
+ body .arena .skill:is(:enabled,:disabled){min-height:66px;padding:9px 4px;justify-content:center;align-items:flex-end}
+ body .arena .skill span{width:75%;text-align:center}
+ body .arena .skill:is(:enabled,:disabled) small{font-size:11px}
+ .region-text strong{font-size:15px}.region-text small{font-size:11px}
+}
+@media(max-height:750px){
+ .auth .auth-wrap{width:min(390px,90vw)}
+ body .console{padding:96px 10% 62px}
+ .console .tabs{margin-bottom:15px}.console .field{margin-bottom:12px;height:48px}
+ .console .auth-line{margin-bottom:12px}
+}
+@media(max-height:640px) and (orientation:landscape){
+ .world .location,.world .balance{padding:9px 16px}
+ .world .mission{top:94px}.world .marker span{min-height:30px;padding:6px 14px;font-size:12px}
+ .world .marker span img{height:17px;width:17px}
+ .world .name,.critter .enemy-label,.critter.guardian .enemy-label{font-size:10px;padding:5px 12px}
+ .world.city [data-place="guild"]{top:22%!important}
+ .auth .auth-wrap{zoom:.83}
+ .arena .info{padding:12px 19px 12px}
+ body .arena .skill:is(:enabled,:disabled){min-height:51px;padding:5px 2px;font-size:12px}
+ .arena .log{padding:9px 18px}
+ body .arena .skill:is(:enabled,:disabled) small{font-size:9px}
+ body .arena .skill span{width:87%}
+ body .dialog{padding:9px}.dialog .inner{padding:10px 16px}
+ body .dialog header{min-height:42px;padding:5px 13px}
+ .region-text{bottom:2%;padding:4px 8px}
+}
+@media(max-height:500px) and (orientation:landscape){.auth .auth-wrap{zoom:.65}}
+@media(max-height:370px) and (orientation:landscape){.auth .auth-wrap{zoom:.56}}
+@media(orientation:portrait){
+ .auth .auth-wrap{width:min(96vw,405px)}
+ body .console{padding:23% 10% 15%;margin-top:0}
+ body .tabs button{padding:11px 5px;font-size:16px}
+ .console .field{height:45px;margin-bottom:11px}
+ .console .enter,.console .guest{height:45px}
+ .console .auth-line{margin:0 0 10px}
+ .world .profile,.world .location,.world .balance,.world .mission{padding:10px 13px}
+ .world .profile{left:5px;top:8px}
+ .world .location{top:9px;left:56%;font-size:13px}
+ .world .balance{right:5px;top:8px}
+ .world .mission{top:74px;left:5px}
+ .world .dock{padding:10px 15px;gap:1px}
+ .world .dock img{width:min(10vw,54px);height:min(10vw,54px)}
+ .world .name{max-width:39vw}
+ .arena .info{padding:13px 12px}
+ .arena .round{padding:8px 18px}
+ .arena .log{font-size:12px;padding:9px 15px}
+ .arena .moves{gap:5px}
+ body .arena .skill:is(:enabled,:disabled){min-height:72px;justify-content:center;align-items:center;font-size:13px;padding:7px 1px}
+ body .arena .skill:is(:enabled,:disabled) small{font-size:10px}
+ body .arena .skill span{width:100%}
+}
+@media(max-width:700px){
+ body .dialog{padding:12px 7px 15px}
+ body .dialog header{margin:5px 9px 0;padding:7px 12px;min-height:52px}
+ .dialog .inner{padding:12px 9px}
+ .region:first-child .region-text{width:auto;padding:8px 14px}
+ .region-text{bottom:3px;padding:4px 11px;line-height:1}
+ .region-text strong{font-size:14px}
+ .region-boss{bottom:33%;height:50%}
+ .region:first-child .region-boss{right:25%;width:45%;bottom:5%;height:87%}
+ .techniques>div{min-height:54px;padding-left:24%}
+ .techniques strong{font-size:14px}.dialog .techniques small{font-size:10px}
+ .region-tag{max-height:27px}
+ .dialog .quest-block{padding:17px 22px}
+ .dialog .pet-list button{min-width:51px}
+ .dialog .row>i:has(img){padding:3px}
+ .dialog .roster{padding:10px 15px;font-size:13px}
+ .dialog .roster img{width:42px;height:42px}
+}
+@media(max-height:590px) and (orientation:portrait){.auth .auth-wrap{zoom:.8}}
